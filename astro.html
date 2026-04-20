@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+  <html lang="es">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>AstroVida - Tu Guía Astrológica</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Open+Sans:wght@3
+  00;400;600&display=swap" rel="stylesheet">
+      <style>
+          :root {
+              --primary: #1a1a2e;
+              --secondary: #16213e;
+              --accent: #e94560;
+              --gold: #d4af37;
+              --light: #f5f5f5;
+          }
+
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+
+          body {
+              font-family: 'Open Sans', sans-serif;
+              background: var(--primary);
+              color: var(--light);
+              line-height: 1.6;
+          }
+
+          h1, h2, h3 {
+              font-family: 'Cinzel', serif;
+          }
+
+          nav {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 1rem 2rem;
+              background: rgba(22, 33, 62, 0.95);
+              position: sticky;
+              top: 0;
+              z-index: 1000;
+          }
+
+          .logo {
+              font-family: 'Cinzel', serif;
+              font-size: 1.5rem;
+              color: var(--gold);
+          }
+
+          .nav-links {
+              display: flex;
+              gap: 2rem;
+          }
+
+          .nav-links a {
+              color: var(--light);
+              text-decoration: none;
+              transition: color 0.3s;
+          }
+
+          .nav-links a:hover {
+              color: var(--accent);
+          }
+
+          .hero {
+              height: 90vh;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              text-align: center;
+              background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9)),
+
+  url('https://images.unsplash.com/photo-1532153975187-c6f3d8bd6d93?w=1920&q=80');
+              background-size: cover;
+              background-position: center;
+              padding: 0 2rem;
+          }
+
+          .hero h1 {
+              font-size: 3rem;
+              color: var(--gold);
+              margin-bottom: 1rem;
+          }
+
+          .hero p {
+              font-size: 1.2rem;
+              max-width: 600px;
+              margin-bottom: 2rem;
+          }
+
+          .cta-button {
+              padding: 1rem 2rem;
+              background: var(--accent);
+              color: white;
+              text-decoration: none;
+              border-radius: 5px;
+              font-weight: 600;
+              transition: background 0.3s;
+              border: none;
+              cursor: pointer;
+          }
+
+          .cta-button:hover {
+              background: #ff5e78;
+          }
+
+          .features {
+              padding: 4rem 2rem;
+              background: var(--secondary);
+          }
+
+          .features h2 {
+              text-align: center;
+              color: var(--gold);
+              margin-bottom: 3rem;
+          }
+
+          .features-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 2rem;
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+
+          .feature-card {
+              background: rgba(255, 255, 255, 0.05);
+              padding: 2rem;
+              border-radius: 10px;
+              text-align: center;
+              transition: transform 0.3s;
+          }
+
+          .feature-card:hover {
+              transform: translateY(-5px);
+          }
+
+          .feature-icon {
+              font-size: 2rem;
+              margin-bottom: 1rem;
+          }
+
+          .services {
+              padding: 4rem 2rem;
+              background: var(--primary);
+          }
+
+          .services h2 {
+              text-align: center;
+              color: var(--gold);
+              margin-bottom: 3rem;
+          }
+
+          .services-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+              gap: 2rem;
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+
+          .service-card {
+              background: linear-gradient(145deg, var(--secondary), var(--primary));
+              padding: 2rem;
+              border-radius: 10px;
+              text-align: center;
+          }
+
+          .service-card h3 {
+              color: var(--accent);
+              margin-bottom: 1rem;
+          }
+
+          .price {
+              font-size: 2rem;
+              color: var(--gold);
+              margin: 1rem 0;
+          }
+
+          .price span {
+              font-size: 1rem;
+              color: #888;
+          }
+
+          .testimonial {
+              padding: 4rem 2rem;
+              background: var(--secondary);
+          }
+
+          .testimonial h2 {
+              text-align: center;
+              color: var(--gold);
+              margin-bottom: 3rem;
+          }
+
+          .testimonial-card {
+              max-width: 800px;
+              margin: 0 auto;
+              text-align: center;
+              padding: 2rem;
+          }
+
+          .testimonial-text {
+              font-style: italic;
+              font-size: 1.1rem;
+              margin-bottom: 1.5rem;
+          }
+
+          .testimonial-author {
+              color: var(--accent);
+          }
+
+          footer {
+              background: #0f0f1a;
+              padding: 2rem;
+              text-align: center;
+          }
+
+          footer p {
+              color: #888;
+          }
+
+          @media (max-width: 768px) {
+              .hero h1 {
+                  font-size: 2rem;
+              }
+
+              .nav-links {
+                  display: none;
+              }
+          }
+      </style>
+  </head>
+  <body>
+      <nav>
+          <div class="logo">✨ AstroVida</div>
+          <div class="nav-links">
+              <a href="#inicio">Inicio</a>
+              <a href="#servicios">Servicios</a>
+              <a href="#testimonios">Testimonios</a>
+              <a href="#contacto">Contacto</a>
+          </div>
+      </nav>
+
+      <section class="hero" id="inicio">
+          <h1>Descubre tu Destino Estelar</h1>
+          <p>Explora las profundidades del universo y descubre qué tienen que enseñarte las estrellas
+  sobre tu vida, tu amor y tu futuro.</p>
+          <button class="cta-button"
+  onclick="document.getElementById('servicios').scrollIntoView({behavior: 'smooth'})">Explorar
+  Ahora</button>
+      </section>
+
+      <section class="features" id="servicios">
+          <h2>Nuestros Servicios</h2>
+          <div class="features-grid">
+              <div class="feature-card">
+                  <div class="feature-icon">🌙</div>
+                  <h3>Horóscopo Diario</h3>
+                  <p>Consejos astrológicos personalizados para cada signo, preparados con precisión
+  astronómica.</p>
+              </div>
+              <div class="feature-card">
+                  <div class="feature-icon">💖</div>
+                  <h3>Análisis de Amor</h3>
+                  <p>Descubre compatibilidad astral y potencial en tus relaciones más importantes.</p>
+              </div>
+              <div class="feature-card">
+                  <div class="feature-icon">🔮</div>
+                  <h3>Carta Natal</h3>
+                  <p>Un análisis completo de tu carta astral con información sobre personalidad y
+  destino.</p>
+              </div>
+          </div>
+      </section>
+
+      <section class="services">
+          <h2>Servicios Especiales</h2>
+          <div class="services-grid">
+              <div class="service-card">
+                  <h3>Consulta Individual</h3>
+                  <div class="price">$50 <span>/ hora</span></div>
+                  <p>Conversación detallada sobre tu carta natal y preguntas específicas.</p>
+              </div>
+              <div class="service-card">
+                  <h3>Paquete Mensual</h3>
+                  <div class="price">$120 <span>/ mes</span></div>
+                  <p>Incluye horóscopo diario, lectura semanal y correo personalizado.</p>
+              </div>
+              <div class="service-card">
+                  <h3>Retiro Espiritual</h3>
+                  <div class="price">$500 <span>/ persona</span></div>
+                  <p>Experiencia transformadora de meditación y enseñanzas astrológicas.</p>
+              </div>
+          </div>
+      </section>
+
+      <section class="testimonial" id="testimonios">
+          <h2>Lo que dicen nuestros clientes</h2>
+          <div class="testimonial-card">
+              <p class="testimonial-text">"AstroVida me ayudó a entender mis patrones y me dio las
+  herramientas para cambiar mi vida. Los consejos fueron sorprendentemente precisos."</p>
+              <p class="testimonial-author">- Mariana G.</p>
+          </div>
+      </section>
+
+      <footer>
+          <p>© 2024 AstroVida - Tu Guía Astrológica. Todos los derechos reservados.</p>
+          <p>Hecho con ✨ y pasión astral</p>
+      </footer>
+
+      <script>
+          // Efecto parallax sutil
+          window.addEventListener('scroll', () => {
+              const scrolled = window.pageYOffset;
+              const hero = document.querySelector('.hero');
+              hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+          });
+
+          // Smooth scroll para los botones de navegación
+          document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+              anchor.addEventListener('click', function (e) {
+                  e.preventDefault();
+                  const target = document.querySelector(this.getAttribute('href'));
+                  if (target) {
+                      target.scrollIntoView({ behavior: 'smooth' });
+                  }
+              });
+          });
+
+          // Animación simple al cargar
+          window.addEventListener('load', () => {
+              document.body.style.opacity = '0';
+              setTimeout(() => {
+                  document.body.style.transition = 'opacity 1s ease';
+                  document.body.style.opacity = '1';
+              }, 100);
+          });
+      </script>
+  </body>
+  </html>
